@@ -8,11 +8,9 @@ on:
 jobs:
   hello:
     runs-on: ubuntu-latest
-
     steps:
       - name: Ucapin salam
         run: echo "Halo, ini pipeline pertamaku!"
-
       - name: Cek waktu sekarang
         run: date
   lint:
@@ -23,3 +21,13 @@ jobs:
         run: pip install flake8
       - name: Run linter
         run: flake8 app.py --max-line-length=120
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run unit tests
+        run: pytest test_app.py -v
+
